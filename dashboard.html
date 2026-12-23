@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Verdant Market | Admin Dashboard</title>
+
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">v.</span>
+    <span>
+      verdant
+      <small>ADMIN STUDIO</small>
+    </span>
+  </a>
+
+  <div class="admin-label">WORKSPACE</div>
+
+  <nav id="sideNav">
+    <button class="active" data-view="overview">
+      ▦ &nbsp; Overview
+    </button>
+
+    <button data-view="products">
+      ♧ &nbsp; Products
+    </button>
+
+    <button data-view="orders">
+      ▤ &nbsp; Orders
+    </button>
+
+    <button data-view="customers">
+      ♙ &nbsp; Customers
+    </button>
+
+    <button data-view="settings">
+      ⚙ &nbsp; Settings
+    </button>
+  </nav>
+
+  <a class="store-link" href="index.html">
+    ↗ &nbsp; View storefront
+  </a>
+
+  <div class="sidebar-bottom">
+    <span class="admin-avatar">VM</span>
+
+    <span>
+      <b>Store Admin</b>
+      <small>Demo workspace</small>
+    </span>
+
+    <button id="logoutAdmin" title="Exit dashboard">↗</button>
+  </div>
+
+</aside>
+
+<main class="dash-main">
+
+  <header class="dash-header">
+
+    <div>
+      <span class="crumb">
+        WORKSPACE / <b id="pageName">OVERVIEW</b>
+      </span>
+
+      <h1 id="pageTitle">Good morning, Admin.</h1>
+    </div>
+
+    <div class="header-right">
+      <span class="live-dot">● Demo data</span>
+      <a href="index.html" class="view-store">
+        View store ↗
+      </a>
+    </div>
+
+  </header>
+
+  <section id="viewRoot"></section>
+
+</main>
+
+<!-- PRODUCT EDITOR -->
+
+<dialog id="productEditor" class="editor">
+
+  <form id="productForm">
+
+    <div class="editor-head">
+      <h2 id="editorTitle">Add product</h2>
+      <button type="button" class="close" data-close>×</button>
+    </div>
+
+    <input type="hidden" name="id">
+
+    <label>
+      Product name
+      <input name="name" required>
+    </label>
+
+    <div class="form-row">
+
+      <label>
+        Category
+        <input name="category" required placeholder="Greens">
+      </label>
+
+      <label>
+        Unit
+        <input name="unit" required placeholder="500 g">
+      </label>
+
+    </div>
+
+    <div class="form-row">
+
+      <label>
+        Price (₹)
+        <input name="price" type="number" min="1" required>
+      </label>
+
+      <label>
+        Compare-at price (₹)
+        <input name="oldPrice" type="number" min="0">
+      </label>
+
+    </div>
+
+    <div class="form-row">
+
+      <label>
+        Stock quantity
+        <input name="stock" type="number" min="0" required>
+      </label>
+
+      <label>
+        Featured
+        <select name="featured">
+          <option value="false">No</option>
+          <option value="true">Yes</option>
+        </select>
+      </label>
+
+    </div>
+
+    <label>
+      Image URL
+      <input name="image" type="url" placeholder="https://..." required>
+    </label>
+
+    <label>
+      Description
+      <textarea name="description" required></textarea>
+    </label>
+
+    <button class="primary">Save product</button>
+
+  </form>
+
+</dialog>
+
+<div class="dash-toast" id="dashToast"></div>
+
+<script src="dashboard.js"></script>
+
+</main>
+</body>
+</html>
